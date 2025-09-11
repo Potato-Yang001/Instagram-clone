@@ -1,13 +1,18 @@
 import { Row, Col, Container } from "react-bootstrap";
 import IconButton from "./components/IconButton";
 import ProfileHeader from "./components/ProfileHeader";
-import { createContext } from "react";
+import { createContext, useState } from "react";
 import { PROFILE_DATA } from "./data";
 import ImageGrid from "./components/ImageGrid";
+import AddPostModel from "./components/AddPostModal";
 
 export const ProfileContext = createContext(null)
 
 export default function App() {
+  const [showModal, setShowModal] = useState(false)
+  const closeModal = () => setShowModal(false)
+  const openModal = () => setShowModal(true)
+
   return (
     <ProfileContext.Provider value={PROFILE_DATA}>
       <Row>
@@ -22,7 +27,7 @@ export default function App() {
           <IconButton className={"bi bi-film"} />
           <IconButton className={"bi bi-chat-dots"} />
           <IconButton className={"bi bi-heart"} />
-          <IconButton className={"bi bi-clipboard-plus"} />
+          <IconButton className={"bi bi-clipboard-plus"} onClick={openModal} />
           <IconButton className={"bi bi-person-circle"} />
           <IconButton className={"bi bi-list"} isButtom />
 
@@ -31,6 +36,7 @@ export default function App() {
           <Container>
             <ProfileHeader />
             <ImageGrid />
+            <AddPostModel show={showModal} handleClose={closeModal} />
           </Container>
         </Col>
       </Row>
