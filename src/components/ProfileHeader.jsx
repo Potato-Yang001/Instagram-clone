@@ -36,13 +36,13 @@ export default function ProfileHeader() {
                 <br />
                 <br />
                 <span className="me-4">
-                    <strong>{posts_no}</strong>posts_no
+                    <strong>{posts_no}</strong> posts
                 </span>
                 <span className="me-4">
-                    <strong>{followers}</strong>followers
+                    <strong>{followers}</strong> followers
                 </span>
                 <span className="me-4">
-                    <strong>{following}</strong>following
+                    <strong>{following}</strong> following
                 </span>
                 <br />
                 <br />

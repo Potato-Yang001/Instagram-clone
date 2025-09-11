@@ -11,7 +11,7 @@ export default function App() {
   return (
     <ProfileContext.Provider value={PROFILE_DATA}>
       <Row>
-        <Col sm={1} className="d-flex flex-column justify-content-start align-items-center vh-100 bg-lighy"
+        <Col sm={1} className="d-flex flex-column justify-content-start align-items-center vh-100 bg-light"
           style={{ position: 'sticky', top: 0 }}
         >
 

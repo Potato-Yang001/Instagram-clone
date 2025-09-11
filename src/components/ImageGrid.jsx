@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { ProfileContext } from "../App";
-import { Col, Row } from "react-bootstrap";
+import { Col, Row, Image } from "react-bootstrap";
 
 
 export default function ImageGrid() {
