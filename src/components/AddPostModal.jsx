@@ -1,10 +1,12 @@
 import { useContext, useState } from "react";
 import { ProfileContext } from "../App";
 import { Button, Col, Form, Modal, Row, Image } from "react-bootstrap";
-
+import { useDispatch } from "react-redux";
+import { createPost } from "../features/posts/postsSlice";
 
 export default function AddPostModel({ show, handleClose }) {
     const { image, name } = useContext(ProfileContext)
+    const dispatch = useDispatch()
 
     const [imageUrl, setImageUrl] = useState('')
     const [description, setDescription] = useState('')
@@ -13,6 +15,7 @@ export default function AddPostModel({ show, handleClose }) {
     const handleSubmit = (e) => {
         e.preventDefault()
         if (imageUrl) {
+            dispatch(createPost({ image: imageUrl, description }))
             setImageUrl('')
             setDescription('')
             handleClose()
