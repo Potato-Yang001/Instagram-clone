@@ -21,7 +21,7 @@ export default function ImageGrid() {
     const renderImages = () => {
         return posts.map((post) => (
             <Col md={4} key={post.id} className="mb-4">
-                <Image src={posts.image} fluid />
+                <Image src={post.image} fluid />
                 <Button onClick={() => handleShow(post)} variant='outline-primary'>
                     <i className="bi bi-pencil-square"></i>
                 </Button>
